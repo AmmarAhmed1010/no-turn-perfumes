@@ -20,8 +20,12 @@ try {
       content: document.documentElement.scrollWidth,
       brokenImages: [...document.images].filter(image => !image.complete || image.naturalWidth === 0).length,
     }))
-    await page.getByRole('button', { name: 'Index' }).click()
-    await page.getByRole('navigation', { name: 'Collection index' }).getByRole('link', { name: /Scent Notes/ }).click()
+    if (width === 375) {
+      await page.getByRole('button', { name: 'Index' }).click()
+      await page.getByRole('navigation', { name: 'Collection index' }).getByRole('link', { name: /Scent Notes/ }).click()
+    } else {
+      await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Scent Notes' }).click()
+    }
     await page.getByRole('button', { name: /Oud/ }).click()
     const selected = await page.getByRole('button', { name: /Oud/ }).getAttribute('aria-pressed')
     console.log(width, { ...dimensions, selected, hash: new URL(page.url()).hash, errors })

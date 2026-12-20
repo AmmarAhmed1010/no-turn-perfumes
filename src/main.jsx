@@ -68,6 +68,13 @@ function Action({ href, children }) {
 function Header() {
   const index = useRef(null)
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 80)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
   function openIndex() {
     index.current?.showModal()
     setOpen(true)
@@ -76,10 +83,13 @@ function Header() {
     index.current?.close()
     setOpen(false)
   }
-  return <header className="site-header">
+  return <header className={'site-header' + (scrolled ? ' is-scrolled' : '')}>
     <div className="header-inner">
       <span className="masthead-edition">Fragrance atelier</span>
       <Brand />
+      <nav className="main-nav" aria-label="Main navigation">
+        {links.filter(link => link.id !== 'top').map(({ label, id }) => <a key={id} href={'#' + id}>{label}</a>)}
+      </nav>
       <button className="index-toggle" type="button" aria-haspopup="dialog" aria-expanded={open} onClick={openIndex}>
         Index <span className="index-icon" aria-hidden="true"><i /><i /></span>
       </button>
@@ -119,7 +129,6 @@ function Hero() {
   return <section id="top" ref={ref} className="hero">
     <motion.div className="hero-image" style={reduced ? undefined : { y }} aria-hidden="true" />
     <div className="hero-shade" aria-hidden="true" />
-    <Header />
     <div className="hero-content">
       <div ref={copy}>
         <p className="eyebrow" data-hero-reveal><span className="gold-line" />The Signature Collection</p>
@@ -229,7 +238,7 @@ function Closing() {
 }
 
 function App() {
-  return <MotionConfig reducedMotion="user"><SmoothScroll /><main><Hero /><Signature /><Notes /><Story /><Closing /></main></MotionConfig>
+  return <MotionConfig reducedMotion="user"><SmoothScroll /><Header /><main><Hero /><Signature /><Notes /><Story /><Closing /></main></MotionConfig>
 }
 
 createRoot(document.getElementById('root')).render(<App />)
