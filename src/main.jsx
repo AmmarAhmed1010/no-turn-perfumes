@@ -1,3 +1,4 @@
+import AuthGate from './AuthGate.jsx'
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { motion, MotionConfig, useReducedMotion, useScroll, useTransform } from 'framer-motion'
@@ -241,4 +242,4 @@ function App() {
   return <MotionConfig reducedMotion="user"><SmoothScroll /><Header /><main><Hero /><Signature /><Notes /><Story /><Closing /></main></MotionConfig>
 }
 
-createRoot(document.getElementById('root')).render(<App />)
+createRoot(document.getElementById('root')).render(<AuthGate brand="NOTURN PARFUMES"><App /></AuthGate>)
